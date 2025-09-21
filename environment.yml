@@ -1,0 +1,34 @@
+name: car_price_forecasting
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  # Core
+  - python=3.10
+  - requests 
+  - rapidfuzz
+  - pyarrow
+
+  # Data
+  - numpy
+  - pandas
+  - polars
+  - missingno
+  - scipy
+  - feature_engine
+  - xgboost
+
+   # Visualization
+  - matplotlib
+  - seaborn
+
+  # Machine Learning
+  - scikit-learn
+
+  # Testing & Quality
+  - pre-commit
+  - pytest>=6
+  
+  # Interactive
+  - ipykernel
+  - jupyter

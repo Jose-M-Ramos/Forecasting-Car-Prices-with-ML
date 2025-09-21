@@ -1,0 +1,115 @@
+[build-system]
+requires = ["setuptools>=45", "setuptools-scm[toml]>=6.2", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "car_price_prediction"
+version = "0.1.0"
+description = "Machine learning project for car price prediction"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Your Name", email = "your.email@example.com"},
+]
+dependencies = [
+    "numpy>=1.21.0",
+    "pandas>=1.4.0",
+    "polars>=0.20.0",
+    "matplotlib>=3.5.0",
+    "seaborn>=0.11.0",
+    "scikit-learn>=1.0.0",
+    "xgboost>=1.5.0",
+]
+
+[tool.setuptools]
+packages = ["src"]
+
+[tool.setuptools_scm]
+version_scheme = "post-release"
+local_scheme = "node-and-date"
+
+# Black: Code Formatter
+[tool.black]
+line-length = 88
+target-version = ["py310"]
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+    \.eggs
+  | \.git
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+# Isort: Import Sorting
+[tool.isort]
+profile = "black"
+multi_line_output = 3
+include_trailing_comma = true
+ensure_newline_before_comments = true
+line_length = 88
+known_first_party = ["src"]
+skip_glob = [
+    ".eggs/*",
+    ".git/*",
+    ".venv/*",
+    "build/*",
+    "dist/*"
+]
+default_section = "THIRDPARTY"
+
+# Mypy: Static Type Checking
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+check_untyped_defs = true
+strict = true
+ignore_missing_imports = true
+no_implicit_optional = true
+
+# Pyupgrade: Auto-upgrade Python syntax
+[tool.pyupgrade]
+py310-plus = true
+
+# Prettier (Markdown Formatting) - Not included in your pre-commit
+#[tool.prettier]
+#files = ["*.md"]
+
+# Docformatter: Auto-formatting for docstrings
+[tool.docformatter]
+pre-summary-newline = true
+recursive = true
+wrap-descriptions = 88
+wrap-summaries = 88
+
+# Pytest: Test Configuration
+[tool.pytest.ini_options]
+addopts = "--verbose --doctest-modules --cov=src --cov-report=term-missing --import-mode=importlib"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+pythonpath = "."
+
+# nbQA: Run linters on Jupyter Notebooks
+[tool.nbqa.addopts]
+black = ["--target-version=py310"]
+flake8 = []
+mypy = []
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+select = [
+    "E",  # pycodestyle errors
+    "W",  # pycodestyle warnings
+    "F",  # pyflakes
+    "I",  # isort
+    "C",  # flake8-comprehensions
+    "B",  # flake8-bugbear
+]
+ignore = ["E203"]  # Same as Black
+extend-exclude = [".git", "__pycache__", "build", "dist"]

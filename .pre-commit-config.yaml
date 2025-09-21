@@ -1,0 +1,61 @@
+repos:
+  - repo: https://github.com/Quantco/pre-commit-mirrors-black
+    rev: 22.12.0
+    hooks:
+      - id: black-conda
+        args:
+          - --safe
+          - --target-version=py310
+
+  - repo: https://github.com/Quantco/pre-commit-mirrors-flake8
+    rev: 6.0.0
+    hooks:
+      - id: flake8-conda
+
+  - repo: https://github.com/Quantco/pre-commit-mirrors-isort
+    rev: 5.11.4
+    hooks:
+      - id: isort-conda
+        additional_dependencies: [-c, conda-forge, toml=0.10.2]
+
+  - repo: https://github.com/Quantco/pre-commit-mirrors-mypy
+    rev: "0.991"
+    hooks:
+      - id: mypy-conda
+        additional_dependencies: [-c, conda-forge, types-setuptools]
+
+  - repo: https://github.com/Quantco/pre-commit-mirrors-pyupgrade
+    rev: 3.3.1
+    hooks:
+      - id: pyupgrade-conda
+        args:
+          - --py310-plus
+
+  - repo: https://github.com/Quantco/pre-commit-mirrors-pre-commit-hooks
+    rev: 4.4.0
+    hooks:
+      - id: trailing-whitespace-conda
+      - id: end-of-file-fixer-conda
+
+
+
+  # Run black, flake8, mypy on Jupyter Notebooks
+  - repo: https://github.com/nbQA-dev/nbQA
+    rev: 1.5.3
+    hooks:
+      - id: nbqa-black
+        name: Run black on Jupyter notebooks
+        entry: nbqa black
+        language: python
+        types: [jupyter]
+        args: [--target-version=py310]
+      - id: nbqa-flake8
+        name: Run flake8 on Jupyter notebooks
+        entry: nbqa flake8
+        language: python
+        types: [jupyter]
+      - id: nbqa-mypy
+        name: Run mypy on Jupyter notebooks
+        entry: nbqa mypy
+        language: python
+        types: [jupyter]

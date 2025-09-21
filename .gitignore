@@ -1,0 +1,35 @@
+# Python bytecode and cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Jupyter Notebook checkpoints
+.ipynb-checkpoints/
+
+# Build artifacts and dependencies
+build/
+dist/
+.venv/
+conda.recipe/
+*.egg-info/
+
+# Pre-commit hooks cache
+.pre-commit/
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Editor and system files
+.DS_Store
+Thumbs.db
+
+# Prettier and other formatter files
+*.html
+*.properties
+
+# Ignore coverage result files
+*.coverage
+
+# Ignore CSV files
+*.csv
